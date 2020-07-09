@@ -1,4 +1,4 @@
-orthopy contains four different algorithms that (in exact arithmetic) all do the same thing: They generate the recurrence coefficients for a 1D interval with a given weight function.
+orthopy contains four different algorithms that (in exact arithmetic) all do the same thing: They generate the recurrence coefficients for a 1D interval with a given weight function. Let's run this example with the weight function `x ** 2` over the interval `(-1, 1)`.
 
 - **Stieltjes.**
   ```python
@@ -7,13 +7,17 @@ orthopy contains four different algorithms that (in exact arithmetic) all do the
 
   N = 10
 
-  alpha, beta = orthopy.tools.stieltjes(lambda t, ft: sympy.integrate(ft, (t, -1, 1)), N)
+  alpha, beta = orthopy.tools.stieltjes(
+      # You need to provide a function that integrates a given function over the domain
+      lambda x, fx: sympy.integrate(fx * x ** 2, (x, -1, 1)),
+      N
+  )
   print(alpha)
   print(beta)
   ```
   ```
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-  [None, 1/3, 4/15, 9/35, 16/63, 25/99, 36/143, 49/195, 64/255, 81/323]
+  [None, 3/5, 4/35, 25/63, 16/99, 49/143, 12/65, 27/85, 64/323, 121/399]
   ```
 
 - **Golub-Welsch.** (Only works in floating-point arithmetic.)  For this, you first need to compute the first `2*N` _moments_ of your measure
@@ -21,23 +25,24 @@ orthopy contains four different algorithms that (in exact arithmetic) all do the
   integral(w(x) x^k dx)
   ```
   ```python
-  import quadpy
+  import orthopy
+  import sympy
 
   N = 10
 
-  moments = quadpy.tools.integrate(lambda x: [x ** (2 + k) for k in range(2 * N + 1)], -1, +1)
+  x = sympy.Symbol("x")
+  moments = [sympy.integrate(x ** (2 + k), (x, -1, +1)) for k in range(2 * N + 1)]
   moments = [float(m) for m in moments]  # convert to floats
   print(moments)
   print()
 
-  alpha, beta = quadpy.tools.golub_welsch(moments)
+  alpha, beta = orthopy.tools.golub_welsch(moments)
   print(alpha)
   print(beta)
   ```
   ```
-  [0.6666666666666666, 0.0, 0.4, 0.0, 0.2857142857142857, 0.0, 0.2222222222222222, 0.0, 0.18181818181818182, 
-   0.0, 0.15384615384615385, 0.0, 0.13333333333333333, 0.0, 0.11764705882352941, 0.0, 0.10526315789473684,
-   0.0, 0.09523809523809523, 0.0, 0.08695652173913043]
+  [0.6666666666666666, 0.0, 0.4, 0.0, 0.2857142857142857, 0.0, 0.2222222222222222, 0.0, 0.18181818181818182, 0.0, 0.15384615384615385, 0.0, 
+0.13333333333333333, 0.0, 0.11764705882352941, 0.0, 0.10526315789473684, 0.0, 0.09523809523809523, 0.0, 0.08695652173913043]
 
   [0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
   [0.66666667 0.6        0.11428571 0.3968254  0.16161616 0.34265734
