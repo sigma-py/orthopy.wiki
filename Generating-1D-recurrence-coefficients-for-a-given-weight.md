@@ -83,33 +83,29 @@ integral(w(x) p_k(x) dx)
 with a particular set of orthogonal polynomials `p_k`. A common choice are the Legendre polynomials.
 ```python
 import orthopy
-import quadpy
+import sympy
 
 N = 10
 
 
-def leg_polys(x):
-    return orthopy.line_segment.tree_legendre(x, 2 * N - 1, "monic", symbolic=True)
+x = sympy.Symbol("x")
+evaluator = orthopy.c1.legendre.Eval(x, "monic")
+legendre_polys = [sympy.expand(next(evaluator)) for _ in range(2 * N)]
 
-
-moments = quadpy.tools.integrate(
-    lambda x: [x ** 2 * leg_poly for leg_poly in leg_polys(x)], -1, +1
-)
-print(moments)
+mod_moments = [sympy.integrate(x ** 2 * poly, (x, -1, +1)) for poly in legendre_polys]
+print(mod_moments)
 print()
 
-_, _, a, b = orthopy.line_segment.recurrence_coefficients.legendre(
-    2 * N, "monic", symbolic=True
-)
-alpha, beta = quadpy.tools.chebyshev_modified(moments, a, b)
+rc = orthopy.c1.legendre.RecurrenceCoefficients("monic", symbolic=True)
+alpha, beta = orthopy.tools.chebyshev_modified(mod_moments, rc)
 print(alpha)
 print(beta)
 ```
 ```
-[2/3 0 8/45 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+[2/3, 0, 8/45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
-[0 0 0 0 0 0 0 0 0 0]
-[2/3 3/5 4/35 25/63 16/99 49/143 12/65 27/85 64/323 121/399]
+[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[nan, 3/5, 4/35, 25/63, 16/99, 49/143, 12/65, 27/85, 64/323, 121/399]
 ```
 
 _Note:_ If you perform the computation in floating-point arithmetic
