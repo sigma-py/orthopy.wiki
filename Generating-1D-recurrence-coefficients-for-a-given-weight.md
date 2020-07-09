@@ -3,15 +3,17 @@ orthopy contains four different algorithms that (in exact arithmetic) all do the
 - **Stieltjes.**
   ```python
   import orthopy
+  import sympy
+
   N = 10
 
-  alpha, beta = orthopy.tools.stieltjes(lambda x: x ** 2, -1, 1, N)
+  alpha, beta = orthopy.tools.stieltjes(lambda t, ft: sympy.integrate(ft, (t, -1, 1)), N)
   print(alpha)
   print(beta)
   ```
   ```
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-  [2/3, 3/5, 4/35, 25/63, 16/99, 49/143, 12/65, 27/85, 64/323, 121/399]
+  [None, 1/3, 4/15, 9/35, 16/63, 25/99, 36/143, 49/195, 64/255, 81/323]
   ```
 
 - **Golub-Welsch.** (Only works in floating-point arithmetic.)  For this, you first need to compute the first `2*N` _moments_ of your measure
