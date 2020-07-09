@@ -54,23 +54,25 @@ print(beta)
 #### Chebyshev
 The moments can be used in exact arithmetic here.
 ```python
-import quadpy
+import orthopy
+import sympy
 
 N = 10
 
-moments = quadpy.tools.integrate(lambda x: [x ** (2 + k) for k in range(2 * N)], -1, +1)
+x = sympy.Symbol("x")
+moments = [sympy.integrate(x ** (2 + k), (x, -1, +1)) for k in range(2 * N)]
 print(moments)
 print()
 
-alpha, beta = quadpy.tools.chebyshev(moments)
+alpha, beta = orthopy.tools.chebyshev(moments)
 print(alpha)
 print(beta)
 ```
 ```
-[2/3 0 2/5 0 2/7 0 2/9 0 2/11 0 2/13 0 2/15 0 2/17 0 2/19 0 2/21 0]
+[2/3, 0, 2/5, 0, 2/7, 0, 2/9, 0, 2/11, 0, 2/13, 0, 2/15, 0, 2/17, 0, 2/19, 0, 2/21, 0]
 
-[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-[2/3, 3/5, 4/35, 25/63, 16/99, 49/143, 12/65, 27/85, 64/323, 121/399]
+[0 0 0 0 0 0 0 0 0 0]
+[nan 3/5 4/35 25/63 16/99 49/143 12/65 27/85 64/323 121/399]
 ```
 
 #### Modified Chebyshev
