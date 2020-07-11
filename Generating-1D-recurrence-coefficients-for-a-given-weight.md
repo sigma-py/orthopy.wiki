@@ -7,7 +7,7 @@ import sympy
 
 N = 10
 
-alpha, beta = orthopy.tools.stieltjes(
+alpha, beta, int_1 = orthopy.tools.stieltjes(
     # You need to provide a function that integrates a given function over the domain
     lambda x, fx: sympy.integrate(fx * x ** 2, (x, -1, 1)),
     N
@@ -38,7 +38,7 @@ moments = [float(m) for m in moments]  # convert to floats
 print(moments)
 print()
 
-alpha, beta = orthopy.tools.golub_welsch(moments)
+alpha, beta, int_1 = orthopy.tools.golub_welsch(moments)
 print(alpha)
 print(beta)
 ```
@@ -47,7 +47,7 @@ print(beta)
 0.13333333333333333, 0.0, 0.11764705882352941, 0.0, 0.10526315789473684, 0.0, 0.09523809523809523, 0.0, 0.08695652173913043]
 
 [0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
-[0.66666667 0.6        0.11428571 0.3968254  0.16161616 0.34265734
+[nan 0.6        0.11428571 0.3968254  0.16161616 0.34265734
  0.18461538 0.31764706 0.19814241 0.30325815]
 ```
 
@@ -64,7 +64,7 @@ moments = [sympy.integrate(x ** (2 + k), (x, -1, +1)) for k in range(2 * N)]
 print(moments)
 print()
 
-alpha, beta = orthopy.tools.chebyshev(moments)
+alpha, beta, int_1 = orthopy.tools.chebyshev(moments)
 print(alpha)
 print(beta)
 ```
@@ -97,7 +97,7 @@ print(mod_moments)
 print()
 
 rc = orthopy.c1.legendre.RecurrenceCoefficients("monic", symbolic=True)
-alpha, beta = orthopy.tools.chebyshev_modified(mod_moments, rc)
+alpha, beta, int_1 = orthopy.tools.chebyshev_modified(mod_moments, rc)
 print(alpha)
 print(beta)
 ```
